@@ -165,7 +165,7 @@ export const projects = [
     image: WanderlustWorld,
     tags: ["HTML", "CSS", "JavaScript"],
     links: {
-      github: "https://github.com/YounessLamnaouar/WanderlustWorld_fullStack",
+      github: "https://wanderlust-world-full-stack.vercel.app/",
       live: "https://wanderlust-world-full-stack.vercel.app/",
     },
     date: "2024",
