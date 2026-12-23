@@ -1,346 +1,63 @@
-import React, { useEffect, useState } from "react";
-import Nav from "./Nav";
-import { hero, profile } from "@/data/content";
-import FoldText from "../components/FoldText";
-import LogoLoop from "../components/LogoLoop";
-import TextType from "../components/TextType";
-import { Cursor } from "motion-plus/react";
-import { motion, useScroll } from "motion/react";
-import DotField from "../components/DotField";
+import React from 'react'
+import { ArrowDownRight, Download, Globe2, Mail } from 'lucide-react'
+import { SiGithub } from 'react-icons/si'
+import { FaLinkedinIn } from 'react-icons/fa6'
+import { profile } from '../data/content'
 
-import {
-  SiReact,
-  SiTailwindcss,
-  SiJavascript,
-  SiLaravel,
-  SiPhp,
-  SiHtml5,
-  SiCss,
-  SiPython,
-  SiWordpress,
-  SiLinux,
-  SiMysql,
-  SiMongodb,
-} from "react-icons/si";
+// The silhouette follows the original square portrait, independent of its rendered size.
+function Portrait() {
+  return <div className="portrait">
+    <div className="sun" />
+    <svg className="orbit" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+      <circle cx="250" cy="250" r="241" stroke="currentColor" strokeOpacity=".35" strokeDasharray="2 6" />
+      <circle cx="250" cy="250" r="226" stroke="currentColor" strokeOpacity=".32" />
+      <path d="M77 54v28M63 68h28M449 364v22M438 375h22" stroke="currentColor" strokeWidth="2"/>
+      <circle cx="430" cy="113" r="5" fill="currentColor"/>
+      <defs>
+        <clipPath id="cut" clipPathUnits="objectBoundingBox">
+          <path transform="scale(.000797448)" d="M344 1254L327 1170 334 1100 326 1077 333 962 334 923 336 902 338 885 349 851 355 806 361 765 361 751 368 729 364 710 366 685 372 640 384 581 Q391 554 412 546 L467 522 524 493 539 483 546 463 544 440 535 420 525 391 519 368 Q511 370 510 355 L503 320 Q489 280 511 296 L502 266 492 248 487 222 492 197 504 176 519 156 542 135 569 123 580 126 596 114 605 119 632 112 643 120 656 123 674 135 695 152 708 160 720 177 728 191 737 211 732 241 725 260 714 279 711 296 Q733 285 721 320 L716 354 Q714 372 702 370 L695 399 694 430 709 446 726 466 746 482 787 502 854 532 892 551 Q918 567 914 616 L942 681 Q958 704 953 736 L969 790 982 846 992 949 988 994 964 1063 954 1082 950 1113 915 1177 889 1254Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+    <img className="person" src="/images/profileImage-960.webp"
+      srcSet="/images/profileImage-540.webp 540w, /images/profileImage-960.webp 960w"
+      sizes="(max-width: 760px) 115vw, (max-width: 1450px) 54vw, 780px"
+      width="960" height="960" fetchPriority="high" alt="Youness Lamnaouar" />
+    <svg className="signature" viewBox="0 0 252 112" fill="none" aria-hidden="true">
+      <g stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path pathLength="1" d="M5 56C23 23 62 -8 49 22S9 88 45 58Q69 38 89 9C97 -4 66 68 38 94S17 85 57 68L106 40C90 41 77 70 95 60C111 52 104 42 101 50S117 52 125 41C103 72 124 59 136 44Q125 67 143 51L154 41L145 58C179 24 149 70 174 54C200 31 172 43 173 54Q174 67 207 40L194 60L227 40L212 59Q224 56 243 47"/>
+        <path pathLength="1" d="M71 84Q140 65 246 67Q165 71 120 85"/>
+      </g>
+    </svg>
+  </div>
+}
+
+export function Socials() {
+  return <div className="socials">
+    <a href={profile.github} aria-label="GitHub"><SiGithub /></a>
+    <a href={profile.linkedin} aria-label="LinkedIn"><FaLinkedinIn /></a>
+    <a href={'mailto:' + profile.email} aria-label="Email Youness"><Mail /></a>
+  </div>
+}
 
 export default function Hero() {
-  const [fontSize, setFontSize] = useState(64);
-
-  // Scroll progress
-  const { scrollYProgress } = useScroll();
-
-  const techLogos = [
-    {
-      node: <SiReact />,
-      title: "React",
-      href: "https://react.dev",
-    },
-    {
-      node: <SiJavascript />,
-      title: "JavaScript",
-      href: "https://javascript.com",
-    },
-    {
-      node: <SiLaravel />,
-      title: "Laravel",
-      href: "https://laravel.com",
-    },
-    {
-      node: <SiPython />,
-      title: "Python",
-      href: "https://python.org",
-    },
-    {
-      node: <SiWordpress />,
-      title: "WordPress",
-      href: "https://wordpress.org",
-    },
-    {
-      node: <SiLinux />,
-      title: "Linux",
-      href: "https://linux.org",
-    },
-    {
-      node: <SiMysql />,
-      title: "MySQL",
-      href: "https://mysql.com",
-    },
-    {
-      node: <SiMongodb />,
-      title: "MongoDB",
-      href: "https://mongodb.com",
-    },
-    {
-      node: <SiPhp />,
-      title: "PHP",
-      href: "https://www.php.net",
-    },
-    {
-      node: <SiHtml5 />,
-      title: "HTML",
-      href: "https://developer.mozilla.org/en-US/docs/Web/HTML",
-    },
-    {
-      node: <SiCss />,
-      title: "CSS",
-      href: "https://developer.mozilla.org/en-US/docs/Web/CSS",
-    },
-    {
-      node: <SiTailwindcss />,
-      title: "Tailwind CSS",
-      href: "https://tailwindcss.com",
-    },
-  ];
-
-  useEffect(() => {
-    const updateFontSize = () => {
-      if (window.innerWidth < 640) {
-        setFontSize(32);
-      } else if (window.innerWidth < 1024) {
-        setFontSize(36);
-      } else {
-        setFontSize(64);
-      }
-    };
-
-    updateFontSize();
-
-    window.addEventListener("resize", updateFontSize);
-
-    return () => {
-      window.removeEventListener("resize", updateFontSize);
-    };
-  }, []);
-
-  // motion variants
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  const imageVariants = {
-    hidden: {
-      opacity: 0,
-      scale: 0.7,
-      rotate: 8,
-      x: 80,
-    },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      x: 0,
-      transition: {
-        duration: 1,
-        delay: 0.5,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  const buttonVariants = {
-    hidden: {
-      opacity: 0,
-      y: 20,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  return (
-    <>
-      {/* SCROLL PROGRESS BAR */}
-      <motion.div
-        id="scroll-indicator"
-        style={{
-          scaleX: scrollYProgress,
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: 4,
-          originX: 0,
-          backgroundColor: "#FFD700",
-          zIndex: 9999,
-        }}
-      />
-
-      {/* HERO */}
-      <section id="profile" className="bgApp container relative overflow-x-hidden mx-auto pt-28 min-w-screen min-h-screen">
-        {/* BACKGROUND */}
-        <div className="absolute h-full inset-0 z-0">
-          <DotField
-            dotRadius={1.5}
-            dotSpacing={14}
-            bulgeStrength={67}
-            glowRadius={160}
-            sparkle={false}
-            waveAmplitude={0}
-            cursorRadius={500}
-            cursorForce={0.1}
-            bulgeOnly
-            gradientFrom="#0b0f14"
-            gradientTo="#ffffff"
-            glowColor="#ffffff"
-          />
+  return <section id="profile" className="hero">
+    <div className="dots" />
+    <div className="wrap hero-inner">
+      <div className="intro">
+        <p className="eyebrow">{profile.role}</p>
+        <h1><span>Youness</span>{' '}<span>Lamnaouar<b>.</b></span></h1>
+        <p className="summary">I build web applications with <strong>React</strong> and <strong>Laravel</strong>, from the first database table to the final interaction.</p>
+        <div className="actions">
+          <a className="button gold" href="#projects">View projects <ArrowDownRight /></a>
+          <a className="button" href={profile.cv} download>Download CV <Download /></a>
         </div>
-
-        {/* CONTENT */}
-        <motion.div
-          className="relative z-10"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* <Nav /> */}
-          <Cursor />
-
-          <section className="px-6 md:px-8 lg:px-16 py-6">
-            <div className="flex flex-col md:flex-row gap-6 items-center justify-between">
-              {/* TEXT */}
-              <div>
-                <motion.h3
-                  variants={itemVariants}
-                  className="text-xl md:text-2xl lg:text-4xl mb-2 text-gray-400 aclonica-regular"
-                >
-                  {hero.greeting}
-                </motion.h3>
-                
-                <motion.h1 variants={itemVariants}>
-                <FoldText
-                  text={profile.name}
-                  splitBy="char"
-                  hinge="top"
-                  trigger="mount"
-                  duration={0.65}
-                  stagger={0.045}
-                  ease="power3.out"
-                  perspective={700}
-                  creaseShading={0.55}
-                  fontSize={fontSize}
-                  fontWeight={800}
-                  color="#f7f2e8"
-                />                    
-                </motion.h1>
-
-
-                <motion.h2
-                  variants={itemVariants}
-                  className="text-xl md:text-2xl lg:text-4xl mb-2 text-amber-400 aclonica-regular"
-                >
-                  {profile.role}
-                </motion.h2>
-
-                <motion.p
-                  variants={itemVariants}
-                  className="h-15 text-xs md:text-sm mb-6 md:w-xl w-75 text-gray-400 aclonica-regular"
-                >
-                  <TextType
-                    text={[
-                      profile.description,
-                      profile.description,
-                      profile.description,
-                    ]}
-                    typingSpeed={75}
-                    pauseDuration={1500}
-                    showCursor
-                    cursorCharacter="_"
-                    deletingSpeed={50}
-                    variableSpeedEnabled={false}
-                    variableSpeedMin={60}
-                    variableSpeedMax={120}
-                    cursorBlinkDuration={0.5}
-                  />
-                </motion.p>
-
-                {/* BUTTONS */}
-                <motion.div
-                  variants={containerVariants}
-                  className="flex gap-2 aclonica-regular"
-                >
-                  <motion.a
-                    variants={buttonVariants}
-                    href={hero.primaryBtn.href}
-                    className="cursor-pointer text-xs md:text-sm lg:text-xl bg-amber-400 text-black border border-amber-400 rounded-full px-4 py-2 hover:scale-105 transition-transform duration-200"
-                  >
-                    {hero.primaryBtn.label}
-                  </motion.a>
-
-                  <motion.a
-                    variants={buttonVariants}
-                    href={hero.secondaryBtn.href}
-                    download={hero.secondaryBtn.href}
-                    className="cursor-pointer text-xs md:text-sm lg:text-xl text-amber-400 border border-amber-400 rounded-full px-4 py-2 hover:scale-105 transition-transform duration-200"
-                  >
-                    {hero.secondaryBtn.label}
-                  </motion.a>
-                </motion.div>
-              </div>
-
-              {/* PROFILE IMAGE */}
-              <motion.div variants={imageVariants} className="relative">
-                <motion.img
-                  src={profile.image}
-                  alt={profile.name}
-                  whileHover={{
-                    scale: 1.05,
-                    rotate: -2,
-                  }}
-                  transition={{
-                    duration: 0.3,
-                    ease: "easeOut",
-                  }}
-                  className="w-[70vw] md:w-[30vw] rounded-full shadow-amber-200 hover:shadow-amber-400 border-3 border-white shadow-2xl"
-                />
-              </motion.div>
-            </div>
-
-            {/* TECHNOLOGIES */}
-            <motion.div variants={itemVariants} className="h-5">
-              <div className="flex justify-end items-center relative mt-12 overflow-hidden text-white">
-                <LogoLoop
-                  logos={techLogos}
-                  speed={60}
-                  direction="left"
-                  logoHeight={20}
-                  gap={60}
-                  hoverSpeed={0}
-                  scaleOnHover
-                  fadeOut
-                  fadeOutColor=""
-                  ariaLabel="Technology partners"
-                />
-              </div>
-            </motion.div>
-          </section>
-        </motion.div>
-      </section>
-    </>
-  );
+        <div className="meta">
+          <Socials />
+          <span className="location"><Globe2 /> Morocco <time id="clock" /></span>
+        </div>
+      </div>
+      <Portrait />
+    </div>
+  </section>
 }

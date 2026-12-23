@@ -1,32 +1,23 @@
-import React, { useEffect } from 'react'
-import Nav from './ui/Nav';
-import Hero from './ui/Hero';
-import Skills from './ui/Skills';
-import Projects from './ui/Projects';
-import Contact from './ui/Contact';
-import Resume from './ui/Resume';
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Nav from './ui/Nav'
+import Hero from './ui/Hero'
+import Projects from './ui/Projects'
+import Skills, { Stack } from './ui/Skills'
+import Resume from './ui/Resume'
+import Contact from './ui/Contact'
 
-import AOS from "aos";
-import "aos/dist/aos.css";
-
-export default function App() {
-
-    useEffect(() => {
-    AOS.init({
-      duration: 800,
-      once: true,
-      offset: 100,
-    });
-  }, []);
-
-  return (
-    <div>
-      <Nav />
+export default function renderPage() {
+  return renderToStaticMarkup(<>
+    <a className="skip" href="#profile">Skip to content</a>
+    <Nav />
+    <main>
       <Hero />
+      <Stack />
+      <Projects />
       <Skills />
       <Resume />
-      <Projects />
       <Contact />
-    </div>
-  )
+    </main>
+  </>)
 }

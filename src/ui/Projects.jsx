@@ -1,136 +1,53 @@
-
-import React from "react";
+import React from 'react'
+import { ArrowUpRight, LayoutGrid, List, X, ArrowLeft, ArrowRight } from 'lucide-react'
 import { projects } from '../data/content'
-import Carousel from '../components/Carousel'
-import { ExternalLink, Calendar } from "lucide-react";
-import { SiGithub } from "react-icons/si";
 
-export default function Projects() {
-  const carouselItems = projects.map((project) => ({
-    id: project.id,
-    content: (
-      <ProjectCard
-        title={project.title}
-        description={project.description}
-        image={project.image}
-        tags={project.tags}
-        links={project.links}
-        date={project.date}
-      />
-    ),
-  }));
-
-  return (
-    <section
-      id="projects"
-      className="w-full min-h-screen px-4 md:px-8 lg:px-12 py-6 flex flex-col items-center"
-    >
-      <h1 data-aos="fade-down" className="text-white font-bold text-5xl md:text-6xl lg:text-8xl lg:mt-20 tracking-tighter text-center mt-4 aclonica-regular">
-        Projects
-      </h1>
-      <p data-aos="fade-down" data-aos-delay="200" className="text-xs text-gray-400 mt-4 aclonica-regular flex flex-row">Swipe left or right to view the projects!</p>
-      <div data-aos="fade-up" data-aos-delay="400" className="mt-12 border rounded-3xl md:mt-16 w-full max-w-5xl mx-auto">
-        <Carousel
-          items={carouselItems}
-          baseHeight={480}
-          autoplay
-          autoplayDelay={4000}
-          pauseOnHover
-          loop
-          round={false}
-        />
-      </div>
-
-    </section>
-  );
+function Screenshot({ project, large = false }) {
+  const url = '/images/' + project.image
+  return <img src={url + '-1280.webp'} srcSet={url + '-640.webp 640w, ' + url + '-1280.webp 1280w'}
+    sizes={large ? '(max-width: 800px) 92vw, 760px' : '(max-width: 760px) 88vw, (max-width: 1440px) 42vw, 560px'}
+    alt={project.alt} width="1280" height="640" loading="lazy" decoding="async" />
 }
 
-export const ProjectCard = ({
-  title,
-  description,
-  image,
-  tags = [],
-  links = {},
-  date,
-  className = ''
-}) => {
-  return (
-    <div className={`group relative w-full h-full flex flex-col overflow-hidden bg-white ${className}`}>
-      <div className="relative w-full h-40 shrink-0 overflow-hidden">
-        {image ? (
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full bg-linear-to-br from-slate-100 to-slate-200 flex items-center justify-center">
-            <span className="text-slate-400 text-sm font-medium">No Preview</span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500" />
+export default function Projects() {
+  return <section id="projects" className="wrap section">
+    <p className="eyebrow">Portfolio</p>
+    <div className="section-head">
+      <h2>Selected work<b>.</b></h2>
+      <div role="group" aria-label="Project layout" className="views js-only">
+        <button aria-label="Grid view" aria-pressed="true" data-view="grid"><LayoutGrid /></button>
+        <button aria-label="List view" aria-pressed="false" data-view="list"><List /></button>
       </div>
-
-      <div className="flex flex-col flex-1 p-6 pt-5 min-h-0">
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="aclonica-regular text-xl font-bold text-[#0b0f14] leading-tight group-hover:text-slate-600 transition-colors duration-300 line-clamp-1">
-            {title}
-          </h3>
-          <div className="flex items-center gap-1.5 shrink-0">
-            {links.github && (
-              <a
-                href={links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1.5 rounded-full bg-amber-400 text-[#0b0f14] hover:bg-slate-400 hover:text-white transition-all duration-300 hover:scale-110"
-                aria-label="View GitHub repository"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <SiGithub size={24} />
-              </a>
-            )}
-            {links.live && (
-              <a
-                href={links.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1.5 rounded-full bg-amber-400 text-[#0b0f14] hover:bg-slate-400 hover:text-white transition-all duration-300 hover:scale-110"
-                aria-label="View live project"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <ExternalLink size={24} />
-              </a>
-            )}
-          </div>
     </div>
-
-        <div className="flex flex-wrap items-center gap-3 mb-3 text-xs text-slate-500">
-          {date && (
-            <div className="flex items-center gap-1">
-              <Calendar size={14} className="text-amber-400" />
-              <span className="text-amber-400 font-bold">{date}</span>
+    <div className="gallery" data-layout="grid">
+      {projects.map((p, i) => <article key={p.name}>
+        <a className="project" href={p.site} aria-label={p.name + " · " + p.category}>
+          <div className="screen"><Screenshot project={p} /></div>
+          <div className="project-label">
+            <div><h3>{p.name}</h3><p>{p.category} · {p.year}</p></div>
+            <ArrowUpRight />
+          </div>
+        </a>
+        <dialog aria-labelledby={'work-' + i}>
+          <button className="close" aria-label="Close project"><X /></button>
+          <Screenshot project={p} large />
+          <div className="details">
+            <p className="eyebrow">{p.category} · {p.year}</p>
+            <h3 id={'work-' + i}>{p.name}</h3>
+            <p>{p.intro}</p>
+            <p>{p.detail}</p>
+            <ul>{p.stack.map(t => <li key={t}>{t}</li>)}</ul>
+            <div className="details-actions">
+              <a className="button gold" href={p.site} target="_blank" rel="noreferrer">Live site <ArrowUpRight /></a>
+              {p.code && <a className="button" href={p.code} target="_blank" rel="noreferrer">GitHub <ArrowUpRight /></a>}
+              <div className="stepper">
+                <button aria-label="Previous project" data-step="-1"><ArrowLeft /></button>
+                <button aria-label="Next project" data-step="1"><ArrowRight /></button>
+              </div>
             </div>
-          )}
-        </div>
-
-        <p className="text-sm text-slate-600 aclonica-regular leading-relaxed mb-4 line-clamp-2">
-          {description}
-        </p>
-
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 mt-auto">
-            {tags.map((tag, index) => (
-              <span
-                key={index}
-                className="px-2.5 py-0.5 text-xs text-[#0b0f14] text-[11px] font-semibold bg-amber-400 rounded-full border border-indigo-100 hover:bg-indigo-100 transition-colors duration-200"
-              >
-                {tag}
-              </span>
-            ))}
           </div>
-        )}
-      </div>
+        </dialog>
+      </article>)}
     </div>
-  );
-};
+  </section>
+}
